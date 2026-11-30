@@ -1,0 +1,9 @@
+# Local tools and notes that stay out of the public site
+Push_Site.py
+Push_Site.bat
+*_????????.txt
+*_prev*
+__pycache__/
+.vscode/
+Thumbs.db
+desktop.ini

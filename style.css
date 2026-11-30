@@ -1,6 +1,6 @@
 /* style.css
    Created: 2026-11-30 12:40 IST
-   Revised: 2026-11-30 15:25 IST (Colour Layer block added at the end of the file)
+   Revised: 2026-11-30 16:08 IST (dead link rules for gallery tiles removed; earlier revision 15:25 IST for the Colour Layer block)
    Purpose: shared stylesheet for index.html, art.html and treks.html.
    Notes: split out of index.html on this date so that all pages share one design.
    Colour and type tokens sit in :root, so a change there restyles every page.
@@ -150,10 +150,8 @@ footer{color:var(--faint);font-size:14.5px;padding:30px max(5vw,18px) 46px;borde
 /* Gallery */
 .gallery{columns:2 320px;column-gap:clamp(16px,2.4vw,28px)}
 .piece{break-inside:avoid;margin:0 0 clamp(20px,2.6vw,32px)}
-.piece>a{display:block;text-decoration:none}
 .frame{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:border-color .18s}
 .frame img{display:block;width:100%;height:auto}
-.piece>a:hover .frame,.piece>a:focus-visible .frame{border-color:var(--don)}
 .piece figcaption{padding:12px 2px 0}
 .piece .t{display:block;font-family:var(--serif);font-size:18.5px;line-height:1.3}
 .piece .m{display:block;color:var(--mute);font-size:14.5px;margin-top:3px}
@@ -268,7 +266,6 @@ footer{color:var(--faint);font-size:14.5px;padding:30px max(5vw,18px) 46px;borde
 .piece{--g1:#7a5cff;--g2:#ff6fb3;--g3:#ffb454}
 .piece:nth-child(3n+2){--g1:#4fd8ff;--g2:#5ef2b4;--g3:#74a6ff}
 .piece:nth-child(3n){--g1:#ff6378;--g2:#ffb454;--g3:#b392ff}
-.piece>a:hover .frame,.piece>a:focus-visible .frame{border-color:var(--g1);box-shadow:0 20px 50px -22px var(--g1)}
 .nopic .frame{background:radial-gradient(70% 60% at 18% 18%,var(--g1),transparent 72%),radial-gradient(60% 70% at 88% 30%,var(--g2),transparent 72%),radial-gradient(80% 60% at 40% 105%,var(--g3),transparent 72%),#0d1119}
 .nopic .frame::before{background:rgba(255,255,255,.55)}
 .nopic .alt{color:#f4f6fb;text-shadow:0 1px 8px rgba(0,0,0,.5)}
