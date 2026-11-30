@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+  treks.html
+  Created: 2026-11-30 12:40 IST
+  Revised: 2026-11-30 15:25 IST (ridgeline header, trip map, per-trip colours)
+  Purpose: treks and trips page, with a summit-height chart and one entry per trip.
+  Notes:
+  - Shares style.css with index.html and art.html.
+  - Trip names and months come from the Trips and Treks page of the blog.
+  - Summit heights come from Wikipedia (Kudremukh 1,894 m, Tadiandamol 1,748 m, Kodachadri 1,343 m).
+    Silhouette height in the chart is set by the h custom property, which is elevation divided by 2000 m.
+  - Pictures load from the blog. A picture that fails to load removes its own frame, so no broken icon shows.
+  - Order is newest first.
+  - The ridgeline and the trip map are drawn by build_site.py and sit between paired marker comments (at sign, SVG, colon, name).
+    Map positions are approximate and the coastline is simplified.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treks | Vishwesh Rai</title>
+<meta name="description" content="Treks and trips by Vishwesh Haricharan Rai: Kudremukh, Tadiandamol, Kodachadri, the Yana caves, and journeys across Tamil Nadu, Kerala and Goa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="sig" href="index.html">Vishwesh <b>Rai</b></a>
+    <div class="navlinks">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#path">Path</a>
+      <a href="index.html#toolkit">Toolkit</a>
+      <a href="art.html">Art</a>
+      <a href="treks.html" aria-current="page">Treks</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead trek">
+<!--@SVG:ridge-->
+<svg class="ridge" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="rg-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff8f6b" stop-opacity=".45"/><stop offset="1" stop-color="#ff6378" stop-opacity="0"/></radialGradient>
+<linearGradient id="rg-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5d6b"/><stop offset="1" stop-color="#10283a"/></linearGradient>
+<linearGradient id="rg-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4f8f"/><stop offset="1" stop-color="#0f1d36"/></linearGradient>
+<linearGradient id="rg-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3f9a"/><stop offset="1" stop-color="#0c1020"/></linearGradient>
+</defs>
+<circle cx="1090" cy="120" r="120" fill="url(#rg-sun)"/>
+<polygon points="0,240 0,93.8 40,83.6 80,69.8 120,70.2 160,63.8 200,58.3 240,62.6 280,56.9 320,56.6 360,57.5 400,74 440,77.3 480,88.4 520,85 560,84.4 600,86.8 640,64.2 680,58.2 720,58.5 760,56.2 800,62.5 840,65.8 880,60.3 920,72.6 960,76.6 1000,83.1 1040,94.7 1080,91.1 1120,83.2 1160,68.9 1200,67.5 1240,60.2 1280,58.9 1320,54.5 1360,58.1 1400,63.2 1440,55.6 1440,240" fill="url(#rg-0)" fill-opacity="0.85"/>
+<polygon points="0,240 0,73.2 40,79.2 80,85.9 120,98.5 160,106.4 200,112.4 240,123.8 280,111.5 320,110.7 360,95.6 400,97.4 440,81.6 480,79.2 520,91.2 560,85.6 600,72.7 640,81.6 680,74.9 720,89.2 760,100 800,96 840,100 880,116.5 920,127.3 960,115.5 1000,96.9 1040,93.8 1080,99.3 1120,92 1160,90.8 1200,89.1 1240,74.7 1280,86.2 1320,81.1 1360,86.3 1400,95.3 1440,91.1 1440,240" fill="url(#rg-1)" fill-opacity="0.9"/>
+<polygon points="0,240 0,127.4 40,112 80,118.1 120,108.6 160,110.3 200,107.8 240,93.7 280,97.9 320,109.8 360,101.4 400,118.7 440,120 480,116.5 520,126.9 560,144.3 600,133.7 640,149.3 680,141.5 720,124.6 760,127.1 800,122.1 840,121.6 880,117.2 920,104.4 960,109.1 1000,101.1 1040,105.8 1080,105.5 1120,97.8 1160,110.7 1200,113.2 1240,112.6 1280,132 1320,139 1360,130.8 1400,139.6 1440,146 1440,240" fill="url(#rg-2)" fill-opacity="1"/>
+</svg>
+<!--/@SVG:ridge-->
+  <div class="wrap">
+    <p class="eyebrow">Beyond the bench</p>
+    <h1>Treks and trips</h1>
+    <p class="lede">Three peaks in the Western Ghats of Karnataka, and journeys through Tamil Nadu, Kerala and Goa, from October 2022 to December 2023.</p>
+  </div>
+</header>
+
+<main>
+<section class="band" style="--sec:79,216,255;--sec2:94,242,180">
+  <div class="wrap">
+    <h2>Three summits</h2>
+    <p style="color:var(--mute);margin-top:14px;max-width:62ch">Heights above sea level, drawn to one scale.</p>
+    <div class="summits">
+      <figure class="peak" style="--h:94.7%;--c:255,99,120">
+        <div class="sil"><span class="mt"></span></div>
+        <figcaption><span class="t">Kudremukh</span><span class="h">1,894 m</span><span class="m">Chikkamagaluru district. December 2023</span></figcaption>
+      </figure>
+      <figure class="peak" style="--h:87.4%;--c:116,166,255">
+        <div class="sil"><span class="mt"></span></div>
+        <figcaption><span class="t">Tadiandamol</span><span class="h">1,748 m</span><span class="m">Kodagu district. October 2022</span></figcaption>
+      </figure>
+      <figure class="peak" style="--h:67.2%;--c:94,242,180">
+        <div class="sil"><span class="mt"></span></div>
+        <figcaption><span class="t">Kodachadri</span><span class="h">1,343 m</span><span class="m">Shivamogga district. October 2022</span></figcaption>
+      </figure>
+    </div>
+    <p class="note">Heights are from <a href="https://en.wikipedia.org/wiki/List_of_peaks_in_the_Karnataka">Wikipedia&rsquo;s list of peaks in Karnataka</a> and its <a href="https://en.wikipedia.org/wiki/Kodachadri">Kodachadri</a> entry. Other sources round some of these differently.</p>
+  </div>
+</section>
+
+<section class="band rule" style="--sec:94,242,180;--sec2:116,166,255">
+  <div class="wrap">
+    <h2>Where the trips went</h2>
+    <p style="color:var(--mute);margin-top:14px;max-width:62ch">Ten places across four states. Positions are approximate and the coastline is simplified.</p>
+    <div class="maprow">
+      <figure class="map">
+<!--@SVG:map-->
+<svg viewBox="0 0 520 600" role="img" aria-labelledby="mp-ti" xmlns="http://www.w3.org/2000/svg">
+<title id="mp-ti">Schematic map of south India marking ten places visited between October 2022 and December 2023, from South Goa in the north to Kanyakumari in the south.</title>
+<defs><linearGradient id="mp-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a45"/><stop offset="1" stop-color="#081827"/></linearGradient>
+<linearGradient id="mp-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c4a52"/><stop offset=".55" stop-color="#163a4e"/><stop offset="1" stop-color="#1a3157"/></linearGradient>
+<clipPath id="mp-clip"><rect width="520" height="600" rx="12"/></clipPath></defs>
+<g clip-path="url(#mp-clip)">
+<rect width="520" height="600" fill="url(#mp-sea)"/>
+<path d="M0 564.4 H520" stroke="#fff" stroke-opacity=".07"/><text x="8" y="560.4" style="font-size:11px;fill:#6c7b92">8N</text>
+<path d="M0 428.4 H520" stroke="#fff" stroke-opacity=".07"/><text x="8" y="424.4" style="font-size:11px;fill:#6c7b92">10N</text>
+<path d="M0 292.4 H520" stroke="#fff" stroke-opacity=".07"/><text x="8" y="288.4" style="font-size:11px;fill:#6c7b92">12N</text>
+<path d="M0 156.4 H520" stroke="#fff" stroke-opacity=".07"/><text x="8" y="152.4" style="font-size:11px;fill:#6c7b92">14N</text>
+<path d="M0 20.4 H520" stroke="#fff" stroke-opacity=".07"/><text x="8" y="16.4" style="font-size:11px;fill:#6c7b92">16N</text>
+<path d="M47.6 0 V600" stroke="#fff" stroke-opacity=".07"/><text x="51.6" y="592" style="font-size:11px;fill:#6c7b92">74E</text>
+<path d="M183.6 0 V600" stroke="#fff" stroke-opacity=".07"/><text x="187.6" y="592" style="font-size:11px;fill:#6c7b92">76E</text>
+<path d="M319.6 0 V600" stroke="#fff" stroke-opacity=".07"/><text x="323.6" y="592" style="font-size:11px;fill:#6c7b92">78E</text>
+<path d="M455.6 0 V600" stroke="#fff" stroke-opacity=".07"/><text x="459.6" y="592" style="font-size:11px;fill:#6c7b92">80E</text>
+<polygon points="0,0 6.8,0 11.6,16.3 22.4,29.9 27.2,40.8 34,54.4 44.2,78.2 51,95.2 55.8,102 69.4,119 78.2,137.4 85,157.8 91.8,181.6 95.2,200.6 104,231.2 114.2,258.4 140.8,301.2 168,343.4 178.2,376 199.2,430.4 205.4,463.1 223,503.9 231.2,514.8 248.2,530.4 251.6,538.6 288.3,559 328.4,531.1 329.8,510 343.4,496.4 380.8,479.4 397.8,477.4 416.8,484.2 408,476 387.6,445.4 421.6,408 445.4,408 445.4,376 445.4,365.8 440,309.4 444,297.2 469.2,250.2 475.3,219 477.4,195.8 472.6,176.8 455.6,125.8 459,54.4 489.6,27.2 516.8,20.4 516.8,0" fill="url(#mp-land)" stroke="#4fd8ff" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="81.6,34 74.8,74.8 88.4,115.6 106.8,165.9 134,215.6 153,255 157.1,277.4 183.6,312.8 224.4,333.2 244.8,374 255.7,416.8 265.2,476 268.6,521.6 282.2,550.8" fill="none" stroke="#5ef2b4" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="81.6,34 74.8,74.8 88.4,115.6 106.8,165.9 134,215.6 153,255 157.1,277.4 183.6,312.8 224.4,333.2 244.8,374 255.7,416.8 265.2,476 268.6,521.6 282.2,550.8" fill="none" stroke="#5ef2b4" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115.6" y="360.4" transform="rotate(-60 115.6 360.4)" style="font-size:12px;fill:#8ff7cc;fill-opacity:.8;font-style:italic">Western Ghats</text>
+<text x="6.8" y="278.8" style="font-size:12px;fill:#6f8fb4;font-style:italic">Arabian Sea</text>
+<text x="408" y="285.6" style="font-size:12px;fill:#6f8fb4;font-style:italic">Bay of Bengal</text>
+<circle cx="134" cy="215.6" r="20" fill="rgba(255,99,120,.22)"/>
+<path d="M134 206.6l8.5 15h-17z" fill="#ff6378" stroke="#06101c" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="146" y="219.6" text-anchor="start" style="font-size:14px;font-weight:600;fill:#ff6378">Kudremukh</text>
+<text x="146" y="233.6" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Dec 2023</text>
+<circle cx="157" cy="277.6" r="20" fill="rgba(116,166,255,.22)"/>
+<path d="M157 268.6l8.5 15h-17z" fill="#74a6ff" stroke="#06101c" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="169" y="281.6" text-anchor="start" style="font-size:14px;font-weight:600;fill:#74a6ff">Tadiandamol</text>
+<text x="169" y="295.6" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Oct 2022</text>
+<circle cx="107.1" cy="165.9" r="20" fill="rgba(94,242,180,.22)"/>
+<path d="M107.1 156.9l8.5 15h-17z" fill="#5ef2b4" stroke="#06101c" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="119.1" y="169.9" text-anchor="start" style="font-size:14px;font-weight:600;fill:#5ef2b4">Kodachadri</text>
+<text x="119.1" y="183.9" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Oct 2022</text>
+<circle cx="86.4" cy="117.6" r="20" fill="rgba(179,146,255,.22)"/>
+<circle cx="86.4" cy="117.6" r="6" fill="#b392ff" stroke="#06101c" stroke-width="1.2"/>
+<text x="98.4" y="121.6" text-anchor="start" style="font-size:14px;font-weight:600;fill:#b392ff">Yana caves</text>
+<text x="98.4" y="135.6" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Feb 2023</text>
+<circle cx="44.9" cy="70" r="20" fill="rgba(179,146,255,.22)"/>
+<circle cx="44.9" cy="70" r="6" fill="#b392ff" stroke="#06101c" stroke-width="1.2"/>
+<text x="56.9" y="74" text-anchor="start" style="font-size:14px;font-weight:600;fill:#b392ff">South Goa</text>
+<text x="56.9" y="88" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Feb 2023</text>
+<circle cx="247.3" cy="528.8" r="20" fill="rgba(79,216,255,.22)"/>
+<circle cx="247.3" cy="528.8" r="6" fill="#4fd8ff" stroke="#06101c" stroke-width="1.2"/>
+<text x="235.3" y="532.8" text-anchor="end" style="font-size:14px;font-weight:600;fill:#4fd8ff">Trivandrum</text>
+<text x="235.3" y="546.8" text-anchor="end" style="font-size:11.5px;fill:#9aa8bd">Jan 2023</text>
+<circle cx="288.2" cy="558.4" r="20" fill="rgba(79,216,255,.22)"/>
+<circle cx="288.2" cy="558.4" r="6" fill="#4fd8ff" stroke="#06101c" stroke-width="1.2"/>
+<text x="302.2" y="560.4" text-anchor="start" style="font-size:14px;font-weight:600;fill:#4fd8ff">Kanyakumari</text>
+<text x="302.2" y="574.4" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Jan 2023</text>
+<circle cx="327.7" cy="433.5" r="20" fill="rgba(255,180,84,.22)"/>
+<circle cx="327.7" cy="433.5" r="6" fill="#ffb454" stroke="#06101c" stroke-width="1.2"/>
+<text x="339.7" y="437.5" text-anchor="start" style="font-size:14px;font-weight:600;fill:#ffb454">Madurai</text>
+<text x="339.7" y="451.5" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Feb 2023</text>
+<circle cx="408.9" cy="476.8" r="20" fill="rgba(255,180,84,.22)"/>
+<circle cx="408.9" cy="476.8" r="6" fill="#ffb454" stroke="#06101c" stroke-width="1.2"/>
+<text x="416.9" y="504.8" text-anchor="start" style="font-size:14px;font-weight:600;fill:#ffb454">Rameswaram</text>
+<text x="416.9" y="518.8" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Feb 2023</text>
+<circle cx="397" cy="374.9" r="20" fill="rgba(255,180,84,.22)"/>
+<circle cx="397" cy="374.9" r="6" fill="#ffb454" stroke="#06101c" stroke-width="1.2"/>
+<text x="409" y="378.9" text-anchor="start" style="font-size:14px;font-weight:600;fill:#ffb454">Thanjavur</text>
+<text x="409" y="392.9" text-anchor="start" style="font-size:11.5px;fill:#9aa8bd">Feb 2023</text>
+<g style="font-size:11.5px;fill:#9aa8bd"><path d="M340 42l7 -12l7 12z" fill="#c9d6e8"/><text x="362" y="41">Summit</text><circle cx="426" cy="36" r="4.6" fill="#c9d6e8"/><text x="436" y="41">Town or site</text></g>
+</g></svg>
+<!--/@SVG:map-->
+      </figure>
+      <dl class="states">
+        <dt>Karnataka</dt>
+        <dd><span class="pl" style="--c:255,99,120">Kudremukh</span><span class="pl" style="--c:116,166,255">Tadiandamol</span><span class="pl" style="--c:94,242,180">Kodachadri</span><span class="pl" style="--c:179,146,255">Yana caves</span></dd>
+        <dt>Tamil Nadu</dt>
+        <dd><span class="pl" style="--c:79,216,255">Kanyakumari</span><span class="pl" style="--c:255,180,84">Madurai</span><span class="pl" style="--c:255,180,84">Rameswaram</span><span class="pl" style="--c:255,180,84">Thanjavur</span></dd>
+        <dt>Kerala</dt>
+        <dd><span class="pl" style="--c:79,216,255">Trivandrum</span></dd>
+        <dt>Goa</dt>
+        <dd><span class="pl" style="--c:179,146,255">South Goa</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" style="--sec:255,180,84;--sec2:255,99,120">
+  <div class="wrap">
+    <h2>The trips</h2>
+    <div class="trips">
+
+      <article class="trip" style="--c:255,99,120">
+        <div>
+          <div class="when">December 2023</div>
+          <h3>Kudremukh Peak</h3>
+          <div class="where">Kudremukh National Park, Karnataka</div>
+        </div>
+        <div>
+          <p class="detail">Kudremukh means &ldquo;horse face&rdquo; in Kannada, after the shape of one side of the peak.</p>
+          <p class="visit"><a href="https://karnatakatourism.org/tour-item/kudremukha-national-park/" target="_blank" rel="noopener">Visitor information</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgy10xzJ4BHhIqyH1PUot1UIu0BAxtZUca3sni8xmIOl0cDN4_vHnKBq7tUn7UNu7JG5NDYFg8NvWRLoW7tFvdRtcFSgp57zkIpqDmls330wfziBkZQGOUk-IUTPZqp4MmLCi8k48UldxuZbJfNd-wVDe-gg_3JAwvxMkA96UBB7fuibfI2srkvvtiZYVs/w593-h1056/20240319_191821-COLLAGE.jpg" alt="Pictures from the Kudremukh trek" width="593" height="1056" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="trip" style="--c:255,180,84">
+        <div>
+          <div class="when">February 2023</div>
+          <h3>Madurai, Rameswaram and Thanjavur</h3>
+          <div class="where">Tamil Nadu</div>
+        </div>
+        <div>
+          <p class="detail">Three places on one trip: the temple city of Madurai, the island town of Rameswaram, and Thanjavur, the old Chola capital.</p>
+          <p class="visit"><a href="https://madurai.nic.in/tourist-places/" target="_blank" rel="noopener">Madurai</a><a href="https://www.tamilnadutourism.tn.gov.in/destinations/rameswaram" target="_blank" rel="noopener">Rameswaram</a><a href="https://thanjavur.nic.in/tourist-places/" target="_blank" rel="noopener">Thanjavur</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLB4m62-zd8zOaUC4gRqwyRNmxtYM7b6a2ltcYgpGn-Q3p9yCagPa1YvVwYHCIrUDgs_MkpRU3hKbZuVjbQgBs5oGZ3uIp4GEpXXdIGiuD5Y91UrYQsE6ZzQEwJe35hcGHXxdEduajxubIkFhc26Lyc1XuRCYO_eis1GJrQ-qpAyZOnkz9fGJ1PfBmCME/w593-h584/Mad.png" alt="Pictures from Madurai, Rameswaram and Thanjavur" width="593" height="584" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="trip" style="--c:179,146,255">
+        <div>
+          <div class="when">February 2023</div>
+          <h3>Yana Caves and South Goa</h3>
+          <div class="where">Karnataka and Goa</div>
+        </div>
+        <div>
+          <p class="detail">The Yana rock formations in Uttara Kannada, and South Goa.</p>
+          <p class="visit"><a href="https://karnatakatourism.org/trip-to-yana-caves/" target="_blank" rel="noopener">Yana Caves</a><a href="https://southgoa.nic.in/tourist-places/" target="_blank" rel="noopener">South Goa</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_PcZ2rYRO319kZBrQwQBcXhmTkFOb1qPHzfQfCsI97G0uALrums3Ikg4I8sX9zl04uSrmsGi-reYyYCNGY4zOy3NQTTIFDub3RYdLt9lvZKsxNwWkTJh5HQlZuDDa54qIS1r51HAW3xllhuwEzQ-LNTiccoR5FfXDI88-kauH4iGS-78581Q05yXGQhk/w595-h704/Yana.png" alt="Pictures from the Yana caves and South Goa" width="595" height="704" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="trip" style="--c:79,216,255">
+        <div>
+          <div class="when">January 2023</div>
+          <h3>Kanyakumari and Trivandrum</h3>
+          <div class="where">Tamil Nadu and Kerala</div>
+        </div>
+        <div>
+          <p class="detail">The southern tip of the peninsula, and Thiruvananthapuram, the capital of Kerala.</p>
+          <p class="visit"><a href="https://kanniyakumari.nic.in/tourist-places/" target="_blank" rel="noopener">Kanyakumari</a><a href="https://www.keralatourism.org/related-destinations/thiruvananthapuram/dt12" target="_blank" rel="noopener">Trivandrum</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvzr90t6MwuR-kjd0PVqLBw7aEUYy5Revccqq8XgQhftcfRlYNEv8-zhY1G2bJrcMbaX7x7V0GY1tflNezzcfQjvkjg14wjR5bilDTexe-9g7CaViBtjpbk6CywM9rHEK3McKkRPlDAoeiPvjSQCafC9_ijF-LxdaXT2835sLQhR-4WURP6zNNyay2JIM/w600-h804/FCS_1.png" alt="Pictures from Kanyakumari and Trivandrum" width="600" height="804" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhL6Rbfd1Nn6mmXMYbkZ_26yBHgYCqkEQBzX4XnObMy-RTt6Ntnrs2v9kkjF4jBDC2cZmRAAS7_aMExpu48_ESMSec7vL71DGzetLTgbzofcEgi3kDP5oT2HVjgDOHFZ83KzvbB8v6nwKnuaAdxYGTi2YBMH2ZVHFqaC3vnJJtfKfhmcqkqjFZn8fnHtS4/w597-h707/FCS_2.png" alt="More pictures from Kanyakumari and Trivandrum" width="597" height="707" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="trip" style="--c:94,242,180">
+        <div>
+          <div class="when">October 2022</div>
+          <h3>Kodachadri Hills</h3>
+          <div class="where">Shivamogga district, Karnataka</div>
+        </div>
+        <div>
+          <p class="detail">A forested peak of the Western Ghats and the highest point in its district.</p>
+          <p class="visit"><a href="https://karnatakatourism.org/tour-item/kodachadri-hills/" target="_blank" rel="noopener">Visitor information</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtjGDGL142xJhyXB8KKcMiXp_dMHODLJQUtNrzZgGB7yNnl8suE7athR3hPsZmcskThNgbUdqL_8A202HiitcuzeD_aZq9Od-WgnTjd_Et--DKlg8mWtyBngeq5-5WaPoBx30ThiBFaOzHb6Ulkw1sc4NHdvovMiK7i4eUpdV-kPVkTTnlSTkrK4sq6rM/w601-h716/Kodachadri.png" alt="Pictures from the Kodachadri trek" width="601" height="716" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8DKSXFMNPVp_G1RKz4MhIwksepmgaJOX8HYOxm3d33hIxGqSb9HwEnIziqJ3KhJ4BUM9ItzuMFsGSfbGtEkLJWo3HKpHQZFvVqJ-pwBXEJw-7BbhaQqp3Ekf3OThB7ujHd6u8is13qYB1bqwKTMmBPAHmrx8jwMproVukIutCXihpiQQkWFadmJJMNWE/w594-h874/Kodachadri_2.png" alt="More pictures from the Kodachadri trek" width="594" height="874" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="trip" style="--c:116,166,255">
+        <div>
+          <div class="when">October 2022</div>
+          <h3>Tadiandamol</h3>
+          <div class="where">Kodagu district, Karnataka</div>
+        </div>
+        <div>
+          <p class="detail">The highest mountain of Madikeri taluk, in the Western Ghats. The name comes from Kodava words and loosely means the tallest mount.</p>
+          <p class="visit"><a href="https://karnatakatourism.org/tour-item/tadiandamol/" target="_blank" rel="noopener">Visitor information</a></p>
+          <div class="shots">
+            <div class="frame"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGLhsuy9BiGANDdgIVIJ3o6CWr6_DMAM7xDJjJw0PuUPG7hZ-YbLiao_diHL7Tv6yW8073N2KwkomQJx6A62ZZXXiQ2FtYxbfSzLOe6C9vmKnahgXqFe9VrNVq1n1vqZNPWoyAMeHdelTKuNARS4-uUFxXDmPWS72Glu-eVw2m9Q2GXc1a167RZOdl8Xo/w600-h640/Tadiandamol.tiff" alt="Pictures from the Tadiandamol trek" width="600" height="640" loading="lazy" onerror="this.closest('.frame').remove()"></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">Trip names and months follow the <a href="https://vishweshhrai.blogspot.com/p/trips-and-treks.html">Trips and Treks page</a> on the blog.</p>
+  </div>
+</section>
+</main>
+
+<footer>Vishwesh Haricharan Rai, Bengaluru. Last updated November 2026.</footer>
+
+</body>
+</html>
